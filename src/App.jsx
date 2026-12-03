@@ -1736,6 +1736,29 @@ Manly-Tech Engineering Ltd                        Manly-Tech Engineering Ltd`;
               </div>
             </div>
 
+            <section className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div className="px-6 py-4 border-b border-slate-100">
+                <h2 className="text-lg font-extrabold text-slate-900">
+                  {t('培訓影片', 'Training Video')}
+                </h2>
+                <p className="text-xs text-slate-500 mt-1">
+                  {t(
+                    'EAE E-Line KX 匯流排 BIM 建模培訓（英文旁白）',
+                    'EAE E-Line KX Busbar BIM modelling training (English narration)'
+                  )}
+                </p>
+              </div>
+              <video
+                className="w-full bg-black aspect-video"
+                controls
+                playsInline
+                preload="metadata"
+                src={`${import.meta.env.BASE_URL}EAE_KX_Busbar_BIM_Training_VO_EN_NormalSpeed.mp4`}
+              >
+                {t('你的瀏覽器不支援影片播放。', 'Your browser cannot play this video.')}
+              </video>
+            </section>
+
             {/* Sub-navigation Pills for Study Hub */}
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
               {[
