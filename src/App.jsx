@@ -27,8 +27,7 @@ import {
   Calculator,
   Sparkles,
   Check,
-  Copy,
-  Eye
+  Copy
 } from 'lucide-react';
 import crowleySignUrl from './assets/crowley-yiu.png';
 import christopherSignUrl from './assets/christopher-wong.png';
@@ -1249,7 +1248,6 @@ export default function App() {
   const [certDate, setCertDate] = useState(todayIso);
   const [trainerName, setTrainerName] = useState('Crowley Yiu');
   const [directorName, setDirectorName] = useState('Christopher Wong');
-  const [templatePreviewMode, setTemplatePreviewMode] = useState(true);
   const [copiedWording, setCopiedWording] = useState(false);
   const [sampleCertId] = useState(() => generateCertId());
   const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
@@ -1402,7 +1400,7 @@ export default function App() {
   };
 
   const isCertUnlocked = Boolean(bestRecord?.passed);
-  const canViewCert = isCertUnlocked || templatePreviewMode;
+  const canViewCert = isCertUnlocked;
 
   const activeCertMetrics = useMemo(() => {
     if (isCertUnlocked && bestRecord) {
@@ -2997,40 +2995,7 @@ Manly-Tech Engineering Ltd                        Manly-Tech Engineering Ltd`;
         =================================================================== */}
         {activeTab === 'cert' && (
           <div>
-            {/* Mode Switcher Banner for Trainer vs Strict 90% Candidate Lock */}
-            {!isCertUnlocked && (
-              <div className="no-print mb-5 bg-slate-900 text-white rounded-2xl p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-slate-700">
-                <div className="flex items-center gap-3">
-                  <Eye className="w-5 h-5 text-sky-400 shrink-0" />
-                  <div className="text-xs sm:text-sm">
-                    <span className="font-bold text-sky-300">
-                      {t('導師證書模板預覽模式 (Trainer Template Mode)：', 'Trainer Template Preview Mode: ')}
-                    </span>
-                    <span className="text-slate-300">
-                      {templatePreviewMode
-                        ? t(
-                            '目前已開啟純英文 A4 橫向證書預覽與匯出功能；學員正式考核仍須答對 18 / 20 題方可獲得個人成績認證。',
-                            'Pure English A4 Landscape PDF Certificate & Copy Template unlocked for preview/export. Switch off to test the candidate lock screen.'
-                          )
-                        : t(
-                            '目前已切換為學員鎖定狀態（須在抽中的 20 題裡答對 18 題方可解鎖證書）。',
-                            'Currently showing strict Candidate Lock Mode (18 of 20 correct required).'
-                          )}
-                    </span>
-                  </div>
-                </div>
-                <button
-                  onClick={() => setTemplatePreviewMode((prev) => !prev)}
-                  className="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 whitespace-nowrap transition"
-                >
-                  {templatePreviewMode
-                    ? t('切換預覽「學員未合格鎖定畫面」', 'Test Candidate Lock View')
-                    : t('開啟「導師證書模板預覽」', 'Enable Trainer Template Preview')}
-                </button>
-              </div>
-            )}
-
-            {/* LOCKED STATE IF CANDIDATE LOCK MODE & NOT YET PASSED (< 90%) */}
+            {/* LOCKED UNTIL THE CANDIDATE PASSES 18 / 20 */}
             {!canViewCert ? (
               <div className="no-print max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-8 text-center space-y-5">
                 <div className="w-16 h-16 rounded-2xl bg-slate-100 text-slate-500 mx-auto flex items-center justify-center">
@@ -3038,7 +3003,7 @@ Manly-Tech Engineering Ltd                        Manly-Tech Engineering Ltd`;
                 </div>
                 <div className="space-y-2">
                   <h2 className="text-2xl font-extrabold text-slate-900">
-                    Official Certificate Locked (90% Pass Required)
+                    {t('合格證書尚未解鎖（須答對 18 / 20 題）', 'Official Certificate Locked (18 / 20 Correct Required)')}
                   </h2>
                   <p className="text-sm text-slate-600 max-w-lg mx-auto leading-relaxed">
                     {t(
