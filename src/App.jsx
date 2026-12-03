@@ -1185,7 +1185,7 @@ function renderCertificateToCanvas(canvas, certData) {
 export default function App() {
   // Language mode: 'bi' (Bilingual TC+EN default), 'zh' (Traditional Chinese), 'en' (English)
   const lang = 'bi';
-  const [activeTab, setActiveTab] = useState('cert'); // Open directly on Certificate Template & PDF Generator
+  const [activeTab, setActiveTab] = useState('study');
 
   // Study Hub interactive states
   const [studySection, setStudySection] = useState('decoder'); // 'decoder' | 'rules' | 'lengths' | 'clearances' | 'glossary'
