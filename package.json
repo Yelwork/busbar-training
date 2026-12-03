@@ -1,0 +1,22 @@
+{
+  "name": "eae-kx-busbar-bim-training",
+  "private": true,
+  "version": "1.0.0",
+  "description": "EAE E-Line KX Busbar BIM training, 40-question exam, and certificate generator",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^0.562.0",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.18",
+    "@vitejs/plugin-react": "^5.1.2",
+    "vite": "^7.3.0"
+  }
+}
