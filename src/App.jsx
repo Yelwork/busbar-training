@@ -91,10 +91,10 @@ const QUESTION_BANK = [
     qEn: "What does the protection degree digit `5` indicate in E-Line KX codes, and can it be used outdoors?",
     qZh: "代碼中的防護等級數字 `5` 代表什麼？能否用於戶外？",
     options: [
-      { id: 'a', en: "IP55/IP65; NOT recommended for outdoor use (use CCR series instead)", zh: "IP55/IP65；不建議用於戶外（戶外應選用 CCR 樹脂系列）", isCorrect: true },
-      { id: 'b', en: "IP54; fully suitable for outdoor exposed rooftops", zh: "IP54；完全適用於戶外露天屋頂", isCorrect: false },
-      { id: 'c', en: "IP68; submersible waterproof busbar", zh: "IP68；可浸水防水母線", isCorrect: false },
-      { id: 'd', en: "IP20; indoor dry panel internal use only", zh: "IP20；僅限乾燥盤櫃內部使用", isCorrect: false }
+      { id: 'a', en: "IP55 or IP65, and not recommended outdoors", zh: "IP55 或 IP65，不建議用於戶外", isCorrect: true },
+      { id: 'b', en: "IP54, and suitable for an exposed outdoor roof", zh: "IP54，可以裝在戶外露天屋頂", isCorrect: false },
+      { id: 'c', en: "IP68, and suitable for continuous immersion", zh: "IP68，可以長期浸在水裡", isCorrect: false },
+      { id: 'd', en: "IP20, and only inside a dry panel", zh: "IP20，只可放在乾燥的盤櫃內", isCorrect: false }
     ],
     expEn: "Code `5` stands for IP55 (or IP65 upon request), and EAE explicitly notes IP65 KX is not recommended for outdoor applications—check the CR/CCR catalog instead.",
     expZh: "代碼 `5` 代表 IP55（特訂可達 IP65），但原廠明確標註不建議用於戶外，戶外應用需改用 CR/CCR 系列。",
@@ -106,10 +106,10 @@ const QUESTION_BANK = [
     qEn: "In the conductor configuration code, what is the difference between `04`, `07`, and `05`?",
     qZh: "在導體配置代碼中，`04`、`07` 與 `05` 的區別是什麼？",
     options: [
-      { id: 'a', en: "04 = 4 conductors (PE via housing); 07 = 4½ conductors (50% PE); 05 = 5 full conductors (100% PE)", zh: "04 為 4 導體（外殼接地）；07 為 4½ 導體（50% PE）；05 為 5 全尺寸導體（100% PE）", isCorrect: true },
-      { id: 'b', en: "04 = 400A; 07 = 700A; 05 = 500A", zh: "04 = 400A；07 = 700A；05 = 500A", isCorrect: false },
-      { id: 'c', en: "04 = 3P+PE; 07 = 7-wire control; 05 = 3P+2N", zh: "04 = 3P+PE；07 = 7 芯控制線；05 = 3P+2N", isCorrect: false },
-      { id: 'd', en: "They indicate the thickness of copper bars in mm", zh: "代表銅排厚度毫米數", isCorrect: false }
+      { id: 'a', en: "04: 4 conductors, housing as earth; 07: 4½ conductors; 05: 5 full conductors", zh: "04：四線，外殼接地；07：四線半；05：五線全接地", isCorrect: true },
+      { id: 'b', en: "04: 400A; 07: 700A; 05: 500A", zh: "04：400A；07：700A；05：500A", isCorrect: false },
+      { id: 'c', en: "04: 3-phase plus earth; 07: 7-wire control; 05: 3-phase plus two neutrals", zh: "04：三線加接地；07：七芯控制；05：三線加雙中性", isCorrect: false },
+      { id: 'd', en: "04, 07 and 05 are the copper bar thickness in millimetres", zh: "04、07、05 是銅排厚度，單位是毫米", isCorrect: false }
     ],
     expEn: "`04` provides L1, L2, L3, N + Aluminium Housing as PE; `07` adds a 50% PE bar; `05` includes a 100% full-size PE bar alongside housing.",
     expZh: "`04` 為 L1, L2, L3, N 加鋁外殼接地；`07` 增加 50% 截面 PE 排；`05` 包含 100% 全尺寸獨立 PE 排。",
@@ -121,7 +121,7 @@ const QUESTION_BANK = [
     qEn: "Which conductor configuration codes should be selected when a \"Clean Earth (CPE)\" conductor is required?",
     qZh: "當項目（如數據中心）需要「潔淨接地 (Clean Earth, CPE)」導體時，應選用哪些配置代碼？",
     options: [
-      { id: 'a', en: "08 (4½ Conductors with CPE) or 09 (5 Conductors with CPE)", zh: "08（4½ 導體含 CPE）或 09（5 導體含 CPE）", isCorrect: true },
+      { id: 'a', en: "08 or 09", zh: "08 或 09", isCorrect: true },
       { id: 'b', en: "03 or 04", zh: "03 或 04", isCorrect: false },
       { id: 'c', en: "01 or 02", zh: "01 或 02", isCorrect: false },
       { id: 'd', en: "10 or 11", zh: "10 或 11", isCorrect: false }
@@ -136,10 +136,10 @@ const QUESTION_BANK = [
     qEn: "What are the maximum tap-off current ratings and installation conditions for `B` (Bolt-on) vs `P` (Plug-in) utilization types?",
     qZh: "`B` (Bolt-on) 與 `P` (Plug-in) 取電方式的最大分接電流及安裝條件為何？",
     options: [
-      { id: 'a', en: "Bolt-on: up to 1000A at joints (power OFF); Plug-in: up to 630A at plug-in windows (live/ON) & up to 1000A at joints", zh: "Bolt-on：接頭處最高 1000A（須斷電）；Plug-in：插接孔最高 630A（可帶電）且接頭處最高 1000A", isCorrect: true },
-      { id: 'b', en: "Both up to 1600A while energized", zh: "兩者皆可帶電取電最高 1600A", isCorrect: false },
-      { id: 'c', en: "Bolt-on up to 630A; Plug-in up to 1250A", zh: "Bolt-on 最高 630A；Plug-in 最高 1250A", isCorrect: false },
-      { id: 'd', en: "Plug-in busbars cannot use Bolt-on tap-off boxes at joints", zh: "Plug-in 母線的接頭處不能安裝 Bolt-on 分接箱", isCorrect: false }
+      { id: 'a', en: "Bolt-on joints up to 1000A, power off; plug-in windows up to 630A, can stay live", zh: "螺栓式接頭最高 1000A，安裝前要斷電；插接孔最高 630A，可以帶電", isCorrect: true },
+      { id: 'b', en: "Both types up to 1600A, and both can be installed while live", zh: "兩種都可帶電安裝，接頭與插接孔最高都是 1600A", isCorrect: false },
+      { id: 'c', en: "Bolt-on up to 630A; plug-in up to 1250A; both require power off", zh: "螺栓式最高 630A；插接式最高 1250A；兩種都要斷電", isCorrect: false },
+      { id: 'd', en: "A plug-in run cannot take a bolt-on tap-off box at the joint", zh: "插接式母線的接頭不能再裝螺栓式分接箱", isCorrect: false }
     ],
     expEn: "Bolt-on tap-off boxes supply up to 1000A from joints (busbar must be de-energized). Plug-in busbars supply up to 630A from plug-in outlets without de-energizing, and up to 1000A from joints.",
     expZh: "Bolt-on 分接箱可於接頭處取電達 1000A（安裝前須斷電）；Plug-in 母線可於插接孔不斷電取電達 630A，其接頭同樣支援最高 1000A Bolt-on 取電。",
@@ -151,10 +151,10 @@ const QUESTION_BANK = [
     qEn: "What are the external mechanical impact resistance ratings (IK Code) for Bolt-on and Plug-in E-Line KX busbars?",
     qZh: "E-Line KX 的 Bolt-on 與 Plug-in 母線防機械衝擊等級（IK 代碼）分別是多少？",
     options: [
-      { id: 'a', en: "Bolt-on: IK10+; Plug-in: IK08", zh: "Bolt-on 為 IK10+；Plug-in 為 IK08", isCorrect: true },
-      { id: 'b', en: "Both IK05", zh: "兩者皆為 IK05", isCorrect: false },
-      { id: 'c', en: "Bolt-on: IK07; Plug-in: IK10", zh: "Bolt-on 為 IK07；Plug-in 為 IK10", isCorrect: false },
-      { id: 'd', en: "Both IK12", zh: "兩者皆為 IK12", isCorrect: false }
+      { id: 'a', en: "Bolt-on IK10+; plug-in IK08", zh: "螺栓式 IK10+；插接式 IK08", isCorrect: true },
+      { id: 'b', en: "Both IK05", zh: "兩種都是 IK05", isCorrect: false },
+      { id: 'c', en: "Bolt-on IK07; plug-in IK10", zh: "螺栓式 IK07；插接式 IK10", isCorrect: false },
+      { id: 'd', en: "Both IK12", zh: "兩種都是 IK12", isCorrect: false }
     ],
     expEn: "Per Technical Characteristics tables, Bolt-on busbar achieves IK10+ (20J+) while Plug-in busbar is rated IK08 due to plug-in window covers.",
     expZh: "根據技術規格表，Bolt-on 母線為 IK10+，而帶有插接窗蓋的 Plug-in 母線為 IK08。",
@@ -198,10 +198,10 @@ const QUESTION_BANK = [
     qEn: "Why is it a CRITICAL MISTAKE to use the `Mirror` command on any EAE Busbar family in BIM/Revit?",
     qZh: "為什麼在 BIM/Revit 建模時，對匯流排元件使用「鏡像 (Mirror)」指令屬於致命錯誤？",
     options: [
-      { id: 'a', en: "Conductors (N, L1, L2, L3, PE) and joint alignment pins are asymmetric; mirroring flips phase sequence and prevents physical installation", zh: "內部導體排列與防呆銷為非對稱設計，鏡像會顛倒相序並導致現場無法對接安裝", isCorrect: true },
-      { id: 'b', en: "It increases the Revit file size by 50%", zh: "會令 Revit 檔案體積暴增 50%", isCorrect: false },
-      { id: 'c', en: "Mirrored elements cannot be exported to IFC", zh: "鏡像元件無法匯出為 IFC 格式", isCorrect: false },
-      { id: 'd', en: "It changes the housing color from RAL 7038 to black", zh: "會改變外殼塗裝顏色", isCorrect: false }
+      { id: 'a', en: "Conductors and pins are asymmetric, so mirroring flips the phases and the joint will not fit", zh: "導體和防呆銷不對稱，鏡像會弄反相序，接頭對不上", isCorrect: true },
+      { id: 'b', en: "Mirroring makes the model file about half as large again and slows it down", zh: "鏡像會把模型檔案放大約一半，開啟也會變慢", isCorrect: false },
+      { id: 'c', en: "A mirrored element can no longer be sent out for others to check", zh: "鏡像後的元件不能再匯出給其他顧問核對", isCorrect: false },
+      { id: 'd', en: "Mirroring changes the housing from light grey to black", zh: "鏡像會把外殼由淺灰色改成黑色", isCorrect: false }
     ],
     expEn: "Busbar conductors have a strict physical sequence and single-side alignment pin; BIM modellers must NEVER mirror busbar families and must use dedicated L/R or U/D components instead.",
     expZh: "匯流排相序與接頭定位銷具方向性，鏡像會產生現實中無法組裝或相序反轉的錯誤構件，必須改用對應的左右/上下專用組件。",
@@ -213,10 +213,10 @@ const QUESTION_BANK = [
     qEn: "As common practice for a consistent phase sequence, where is the Neutral (`N`) bar usually placed on horizontal and vertical E-Line KX runs?",
     qZh: "為保持相序一致，E-Line KX 的常見做法是把中性線 (`N`) 放在水平走向與垂直走向的哪一側？",
     options: [
-      { id: 'a', en: "Bottom on horizontal runs; on vertical runs, the left side when facing the front of the panel", zh: "水平走向在下方 (Bottom)；垂直走向在左側 (Left)，即面向盤櫃正面時的左側", isCorrect: true },
-      { id: 'b', en: "Top for horizontal lines; Right for vertical lines", zh: "水平位於最上方；垂直位於最右側", isCorrect: false },
-      { id: 'c', en: "Left for horizontal lines; Bottom for vertical lines", zh: "水平位於左側；垂直位於下方", isCorrect: false },
-      { id: 'd', en: "Center of the housing in all orientations", zh: "任何方向皆位於正中央", isCorrect: false }
+      { id: 'a', en: "Bottom when horizontal; left when vertical", zh: "水平時在下方，垂直時在左側", isCorrect: true },
+      { id: 'b', en: "Top when horizontal; right when vertical", zh: "水平時在上方，垂直時在右側", isCorrect: false },
+      { id: 'c', en: "Left when horizontal; bottom when vertical", zh: "水平時在左側，垂直時在下方", isCorrect: false },
+      { id: 'd', en: "In the centre, whether horizontal or vertical", zh: "不論水平或垂直，都在正中央", isCorrect: false }
     ],
     expEn: "Bottom on horizontal runs and left on vertical runs is common practice, not a mandatory rule. Left means the left side when you are facing the front side of the panel.",
     expZh: "水平在下、垂直在左是常見做法，並非硬性規定。Left 是指面向盤櫃正面 (Front Side of Panel) 時的左側。",
@@ -228,10 +228,10 @@ const QUESTION_BANK = [
     qEn: "Which module is used when the Neutral (`N`) needs to be changed to the opposite side, and what is its length?",
     qZh: "當需要把中性線 (`N`) 換到相反一側時，應使用哪個組件？標準長度是多少？",
     options: [
-      { id: 'a', en: "FDM (Phase Transposition Module), length 1500 mm", zh: "FDM 相序轉換組件，長度 1500 mm", isCorrect: true },
-      { id: 'b', en: "RD (Reduction Module), length 700 mm", zh: "RD 變徑組件，長度 700 mm", isCorrect: false },
-      { id: 'c', en: "YDT (Horizontal Expansion), length 1500 mm", zh: "YDT 水平伸縮節，長度 1500 mm", isCorrect: false },
-      { id: 'd', en: "BO (Central Feeder Box), length 500 mm", zh: "BO 中央進線箱，長度 500 mm", isCorrect: false }
+      { id: 'a', en: "FDM, length 1500 mm", zh: "相序轉換組件，長 1500 mm", isCorrect: true },
+      { id: 'b', en: "RD, length 700 mm", zh: "變徑組件，長 700 mm", isCorrect: false },
+      { id: 'c', en: "YDT, length 1500 mm", zh: "水平伸縮節，長 1500 mm", isCorrect: false },
+      { id: 'd', en: "BO, length 500 mm", zh: "中央進線箱，長 500 mm", isCorrect: false }
     ],
     expEn: "Use the 1500 mm `FDM` Phase Transposition Module when the neutral has to be moved to the opposite side.",
     expZh: "需要把中性線換到相反一側時，使用長度 1500 mm 的 `FDM` 相序轉換組件。",
@@ -243,10 +243,10 @@ const QUESTION_BANK = [
     qEn: "What is the difference between straight Panel Connection `P10` and `P11`?",
     qZh: "直入式盤櫃連接頭 `P10` 與 `P11` 的核心分別是什麼？",
     options: [
-      { id: 'a', en: "P10 is Panel Feeder (busbar feeds panel); P11 is Busbar Feeder (panel feeds busbar)", zh: "P10 為供電給盤櫃 (Panel Feeder)；P11 為由盤櫃供電給母線 (Busbar Feeder)", isCorrect: true },
-      { id: 'b', en: "P10 is for 1000A; P11 is for 1100A", zh: "P10 用於 1000A；P11 用於 1100A", isCorrect: false },
-      { id: 'c', en: "P10 is Aluminium; P11 is Copper", zh: "P10 為鋁排；P11 為銅排", isCorrect: false },
-      { id: 'd', en: "P10 has a flange; P11 has no flange", zh: "P10 附帶法蘭；P11 無附帶法蘭", isCorrect: false }
+      { id: 'a', en: "P10: busbar feeds the panel; P11: panel feeds the busbar", zh: "P10：母線供電給盤櫃；P11：盤櫃供電給母線", isCorrect: true },
+      { id: 'b', en: "P10 is for 1000A; P11 is for 1100A", zh: "P10：用於 1000A；P11：用於 1100A", isCorrect: false },
+      { id: 'c', en: "P10 is aluminium; P11 is copper", zh: "P10：鋁排；P11：銅排", isCorrect: false },
+      { id: 'd', en: "P10 has a flange; P11 has no flange", zh: "P10：附帶法蘭；P11：沒有法蘭", isCorrect: false }
     ],
     expEn: "Considering current direction and front side of panel, `P10` feeds into a panel (`C` joint end) while `P11` feeds the busbar from a panel (`O` block joint end), with reversed N–L3 orientation.",
     expZh: "配合電流方向與盤櫃正面，`P10` 為母線進盤櫃（Panel Feeder），`P11` 為盤櫃出母線（Busbar Feeder），兩者接頭端（C/O）與相序排列相反。",
@@ -258,10 +258,10 @@ const QUESTION_BANK = [
     qEn: "In elbow-type Panel Connections (`PU20`, `PD20`, `PR30`, `PL30`, `P40` vs `PU21`, `PD21`, `PR31`, `PL31`, `P41`), what do the last digits `0` and `1` consistently indicate?",
     qZh: "在帶彎頭的盤櫃連接頭代碼中，尾數 `0`（如 `PU20`、`PR30`）與尾數 `1`（如 `PU21`、`PR31`）分別代表什麼？",
     options: [
-      { id: 'a', en: "Ending in 0 = Panel Feeder; Ending in 1 = Busbar Feeder", zh: "尾數 0 代表供電給盤櫃 (Panel Feeder)；尾數 1 代表供電給母線 (Busbar Feeder)", isCorrect: true },
-      { id: 'b', en: "Ending in 0 = Indoor; Ending in 1 = Outdoor", zh: "尾數 0 為戶內；尾數 1 為戶外", isCorrect: false },
-      { id: 'c', en: "Ending in 0 = 4 Conductors; Ending in 1 = 5 Conductors", zh: "尾數 0 為四線；尾數 1 為五線", isCorrect: false },
-      { id: 'd', en: "Ending in 0 = Aluminium conductor; Ending in 1 = Copper conductor", zh: "尾數 0 為鋁導體；尾數 1 為銅導體", isCorrect: false }
+      { id: 'a', en: "0 feeds the panel; 1 feeds the busbar", zh: "尾數 0：供電給盤櫃；尾數 1：供電給母線", isCorrect: true },
+      { id: 'b', en: "0 is indoor; 1 is outdoor", zh: "尾數 0：戶內；尾數 1：戶外", isCorrect: false },
+      { id: 'c', en: "0 is four conductors; 1 is five conductors", zh: "尾數 0：四線；尾數 1：五線", isCorrect: false },
+      { id: 'd', en: "0 is aluminium; 1 is copper", zh: "尾數 0：鋁導體；尾數 1：銅導體", isCorrect: false }
     ],
     expEn: "Across pages 21–23, all panel connection codes ending in `0` are Panel Feeders (`C` end) and all codes ending in `1` are Busbar Feeders (`O` block joint end).",
     expZh: "縱觀手冊第 21–23 頁，尾數 `0` 均為 Panel Feeder（帶 C 端），尾數 `1` 均為 Busbar Feeder（帶 O 接頭端）。",
@@ -273,10 +273,10 @@ const QUESTION_BANK = [
     qEn: "Before selecting any Panel Connection module (`P10`/`P11`/`PU21`, etc.) in BIM, what panel information MUST be verified?",
     qZh: "在 BIM 選用任何盤櫃連接頭之前，必須先向配電櫃廠家核實什麼關鍵資訊？",
     options: [
-      { id: 'a', en: "Front Side of Panel, internal copper bar phase sequence (N-L1-L2-L3 vs L3-L2-L1-N), and current direction", zh: "盤櫃正面方向 (Front Side of Panel)、櫃內銅排相序排列及電流方向", isCorrect: true },
-      { id: 'b', en: "Only the paint color of the switchgear room walls", zh: "只需確認配電室牆面油漆顏色", isCorrect: false },
-      { id: 'c', en: "Only the brand of the door lock", zh: "只需確認盤櫃門鎖品牌", isCorrect: false },
-      { id: 'd', en: "Whether the floor is tiled or painted", zh: "只需確認地面材質", isCorrect: false }
+      { id: 'a', en: "Panel front, internal phase order, and current direction", zh: "盤櫃正面、櫃內相序，以及電流方向", isCorrect: true },
+      { id: 'b', en: "Enclosure colour, room lighting, and wall paint", zh: "外殼顏色、房內照度，以及牆身油漆", isCorrect: false },
+      { id: 'c', en: "Lock brand, hinge hand, and door size", zh: "門鎖品牌、門鉸方向，以及門扇尺寸", isCorrect: false },
+      { id: 'd', en: "Floor finish, plinth height, and skirting colour", zh: "地面物料、地台高度，以及踢腳顏色", isCorrect: false }
     ],
     expEn: "Matching the Front Side of Panel, phase sequence, and current direction ensures the busbar neutral side and joint orientation align without phase cross-over.",
     expZh: "必須確認盤櫃正面、櫃內相序與電流方向，才能選出正確型號，避免現場相序顛倒無法接駁。",
@@ -288,10 +288,10 @@ const QUESTION_BANK = [
     qEn: "What is the most important difference between Panel Connection units (`P10`–`P41`) and Transformer Connection units (`TR11`–`TR71`)?",
     qZh: "盤櫃連接頭 (`P10`–`P41`) 與變壓器連接頭 (`TR11`–`TR71`) 最重要的分別是什麼？",
     options: [
-      { id: 'a', en: "Conductor spacing is 100 mm on the panel side and 120 mm on the transformer side. The larger spacing leaves more room for the intermediate busbar", zh: "盤櫃側導體間距 100 mm，變壓器側導體間距 120 mm。較大的間距用來給中間母排更多空間", isCorrect: true },
-      { id: 'b', en: "Both sides use the same 100 mm conductor spacing", zh: "兩側導體間距都是 100 mm", isCorrect: false },
-      { id: 'c', en: "Panel-side spacing is 120 mm and transformer-side spacing is 100 mm", zh: "盤櫃側間距 120 mm，變壓器側間距 100 mm", isCorrect: false },
-      { id: 'd', en: "Transformer-side spacing is 200 mm and panel-side spacing is 80 mm", zh: "變壓器側間距 200 mm，盤櫃側間距 80 mm", isCorrect: false }
+      { id: 'a', en: "100 mm on the panel side, 120 mm on the transformer side", zh: "盤櫃側 100 mm，變壓器側 120 mm", isCorrect: true },
+      { id: 'b', en: "100 mm on the panel side, 100 mm on the transformer side", zh: "盤櫃側 100 mm，變壓器側 100 mm", isCorrect: false },
+      { id: 'c', en: "120 mm on the panel side, 100 mm on the transformer side", zh: "盤櫃側 120 mm，變壓器側 100 mm", isCorrect: false },
+      { id: 'd', en: "80 mm on the panel side, 200 mm on the transformer side", zh: "盤櫃側 80 mm，變壓器側 200 mm", isCorrect: false }
     ],
     expEn: "The important difference is conductor spacing, not the flange. Transformer connection spacing is 120 mm, which is larger, and panel connection spacing is 100 mm, which is smaller. The larger spacing provides more space for the intermediate busbar.",
     expZh: "最重要的分別是導體間距，而不是法蘭。變壓器連接側間距為 120 mm（較大），盤櫃連接側間距為 100 mm（較小）。較大的間距是為中間母排提供更多空間。",
@@ -305,10 +305,10 @@ const QUESTION_BANK = [
     qEn: "What is the exact length of a Standard Straight Length (`STD`) busbar, and how many plug-in windows does a Plug-in `STD` unit have at minimum?",
     qZh: "標準直身母線 (`STD`) 的長度是多少？若是 Plug-in 型，每條標準長度最少有幾個插接窗？",
     options: [
-      { id: 'a', en: "3000 mm (3 m); at least 2 plug-in windows per side configured", zh: "3000 mm (3米)；單側至少有 2 個插接窗", isCorrect: true },
-      { id: 'b', en: "2000 mm (2 m); 1 plug-in window", zh: "2000 mm；1 個插接窗", isCorrect: false },
-      { id: 'c', en: "4000 mm (4 m); 6 plug-in windows", zh: "4000 mm；6 個插接窗", isCorrect: false },
-      { id: 'd', en: "1500 mm (1.5 m); 4 plug-in windows", zh: "1500 mm；4 個插接窗", isCorrect: false }
+      { id: 'a', en: "3000 mm, at least 2 windows on one side", zh: "3000 mm，單側最少 2 個插接窗", isCorrect: true },
+      { id: 'b', en: "2000 mm, at least 1 window on one side", zh: "2000 mm，單側最少 1 個插接窗", isCorrect: false },
+      { id: 'c', en: "4000 mm, at least 6 windows on one side", zh: "4000 mm，單側最少 6 個插接窗", isCorrect: false },
+      { id: 'd', en: "1500 mm, at least 4 windows on one side", zh: "1500 mm，單側最少 4 個插接窗", isCorrect: false }
     ],
     expEn: "Standard straight lengths are 3000 mm; Plug-in `STD` units feature plug-in windows at 950 mm – 1100 mm – 950 mm spacing (at least 2 windows on a 3m length).",
     expZh: "標準直身段長 3000 mm，Plug-in 標準段每側至少配備 2 個插接取電口（間距 950-1100-950 mm）。",
@@ -365,10 +365,10 @@ const QUESTION_BANK = [
     qEn: "For standard Upwards (`U`) and Downwards (`D`) Elbows, what is the center-to-joint-axis arm length and angular tolerance?",
     qZh: "標準向上彎頭 (`U`) 與向下彎頭 (`D`) 的中心至接頭軸線長度及角度公差分別是多少？",
     options: [
-      { id: 'a', en: "250 mm (325 mm outer), angular tolerance ±1.5°", zh: "中心距 250 mm（外緣 325 mm），角度公差 ±1.5°", isCorrect: true },
-      { id: 'b', en: "500 mm, angular tolerance ±5°", zh: "中心距 500 mm，角度公差 ±5°", isCorrect: false },
-      { id: 'c', en: "150 mm, angular tolerance ±0.1°", zh: "中心距 150 mm，角度公差 ±0.1°", isCorrect: false },
-      { id: 'd', en: "400 mm, angular tolerance ±3°", zh: "中心距 400 mm，角度公差 ±3°", isCorrect: false }
+      { id: 'a', en: "250 mm to the joint, tolerance ±1.5°", zh: "中心距 250 mm，角度公差 ±1.5°", isCorrect: true },
+      { id: 'b', en: "500 mm to the joint, tolerance ±5°", zh: "中心距 500 mm，角度公差 ±5°", isCorrect: false },
+      { id: 'c', en: "150 mm to the joint, tolerance ±0.1°", zh: "中心距 150 mm，角度公差 ±0.1°", isCorrect: false },
+      { id: 'd', en: "400 mm to the joint, tolerance ±3°", zh: "中心距 400 mm，角度公差 ±3°", isCorrect: false }
     ],
     expEn: "Upwards and Downwards elbows have fixed 250 mm center-to-joint dimensions (325 mm to outer heel) and an angular tolerance of ±1.5°.",
     expZh: "上下彎頭的中心至接頭中心距固定為 250 mm（至外角 325 mm），彎頭角度公差為 ±1.5°。",
@@ -380,10 +380,10 @@ const QUESTION_BANK = [
     qEn: "What are the minimum and maximum offset heights `H` for Upwards Vertical Offset (`UV`) and Downwards Vertical Offset (`DV`) modules?",
     qZh: "垂直偏移彎頭 (`UV` 向上偏移 / `DV` 向下偏移) 的偏移高度 `H` 最小與最大限制是多少？",
     options: [
-      { id: 'a', en: "Min: 25 cm (250 mm), Max: 49 cm (490 mm)", zh: "最小 25 cm (250 mm)，最大 49 cm (490 mm)", isCorrect: true },
-      { id: 'b', en: "Min: 10 cm (100 mm), Max: 100 cm (1000 mm)", zh: "最小 10 cm，最大 100 cm", isCorrect: false },
-      { id: 'c', en: "Min: 35 cm (350 mm), Max: 80 cm (800 mm)", zh: "最小 35 cm，最大 80 cm", isCorrect: false },
-      { id: 'd', en: "Min: 50 cm (500 mm), Max: 90 cm (900 mm)", zh: "最小 50 cm，最大 90 cm", isCorrect: false }
+      { id: 'a', en: "Minimum 25 cm, maximum 49 cm", zh: "最小 25 cm，最大 49 cm", isCorrect: true },
+      { id: 'b', en: "Minimum 10 cm, maximum 100 cm", zh: "最小 10 cm，最大 100 cm", isCorrect: false },
+      { id: 'c', en: "Minimum 35 cm, maximum 80 cm", zh: "最小 35 cm，最大 80 cm", isCorrect: false },
+      { id: 'd', en: "Minimum 50 cm, maximum 90 cm", zh: "最小 50 cm，最大 90 cm", isCorrect: false }
     ],
     expEn: "Per Page 13, `UV` and `DV` vertical offsets require `H = min: 25 cm, max: 49 cm`. For offsets >= 50 cm, two standard elbows (250mm + 250mm) are used.",
     expZh: "手冊第 13 頁規定 `UV`/`DV` 的 `H` 範圍為 25 cm 至 49 cm；若達 50 cm 或以上，則可直接組合兩個標準上下彎頭。",
@@ -395,10 +395,10 @@ const QUESTION_BANK = [
     qEn: "When two horizontal elbows cannot fit due to tight offset distance, what is the minimum offset `H` for Left/Right Horizontal Offsets (`LH` / `RH`)?",
     qZh: "當空間不足以容納兩個水平彎頭時，選用左右水平偏移彎頭 (`LH` / `RH`) 的最小偏移量 `H` 是多少？",
     options: [
-      { id: 'a', en: "Min: 28 cm (280 mm), max depends on busbar rating table", zh: "最小 28 cm (280 mm)，最大值依電流規格表而定", isCorrect: true },
-      { id: 'b', en: "Min: 15 cm (150 mm)", zh: "最小 15 cm (150 mm)", isCorrect: false },
-      { id: 'c', en: "Min: 50 cm (500 mm)", zh: "最小 50 cm (500 mm)", isCorrect: false },
-      { id: 'd', en: "Min: 100 cm (1000 mm)", zh: "最小 100 cm (1000 mm)", isCorrect: false }
+      { id: 'a', en: "Minimum 28 cm", zh: "最小 28 cm", isCorrect: true },
+      { id: 'b', en: "Minimum 15 cm", zh: "最小 15 cm", isCorrect: false },
+      { id: 'c', en: "Minimum 50 cm", zh: "最小 50 cm", isCorrect: false },
+      { id: 'd', en: "Minimum 100 cm", zh: "最小 100 cm", isCorrect: false }
     ],
     expEn: "`LH` and `RH` modules have a minimum `H` of 28 cm (280 mm) and a rating-dependent `Hmax` (427 mm to 1082 mm).",
     expZh: "`LH` 與 `RH` 水平偏移組件的最小 `H` 值為 28 cm（280 mm），最大值依電流等級介乎 427 mm 至 1082 mm。",
@@ -410,10 +410,10 @@ const QUESTION_BANK = [
     qEn: "For Combined 3D Offsets (`KUL`, `KUR`, `KDL`, `KDR`, `KLU`, `KRU`, `KLD`, `KRD`), what is the minimum dimension `H`?",
     qZh: "對於三維組合偏移彎頭（如 `KUL`、`KDR`、`KLU` 等），其最小尺寸 `H` 為多少？",
     options: [
-      { id: 'a', en: "Min: 30 cm (300 mm)", zh: "最小 30 cm (300 mm)", isCorrect: true },
-      { id: 'b', en: "Min: 15 cm (150 mm)", zh: "最小 15 cm (150 mm)", isCorrect: false },
-      { id: 'c', en: "Min: 20 cm (200 mm)", zh: "最小 20 cm (200 mm)", isCorrect: false },
-      { id: 'd', en: "Min: 60 cm (600 mm)", zh: "最小 60 cm (600 mm)", isCorrect: false }
+      { id: 'a', en: "Minimum 30 cm", zh: "最小 30 cm", isCorrect: true },
+      { id: 'b', en: "Minimum 15 cm", zh: "最小 15 cm", isCorrect: false },
+      { id: 'c', en: "Minimum 20 cm", zh: "最小 20 cm", isCorrect: false },
+      { id: 'd', en: "Minimum 60 cm", zh: "最小 60 cm", isCorrect: false }
     ],
     expEn: "All eight Combined Offset configurations on Pages 14–15 specify `Note: H = min. 30 cm`.",
     expZh: "手冊第 14–15 頁的所有八種三維組合偏移彎頭均規定 `H = min. 30 cm`（300 mm）。",
@@ -425,10 +425,10 @@ const QUESTION_BANK = [
     qEn: "What is the length of a Reduction Module (`RD`), and who is responsible for overcurrent protection on the reduced current side?",
     qZh: "變徑組件 (`RD`) 的標準長度是多少？降容後下游較小電流側的保護由誰負責？",
     options: [
-      { id: 'a', en: "700 mm; decision and protection on the lower side is under the customer's responsibility", zh: "長度 700 mm；變徑選型與下游側保護由客戶（設計方）負責", isCorrect: true },
-      { id: 'b', en: "350 mm; built-in fuses are included automatically by EAE", zh: "長度 350 mm；原廠已自動內置保險絲", isCorrect: false },
-      { id: 'c', en: "1500 mm; no protection needed regardless of drop", zh: "長度 1500 mm；無需任何保護", isCorrect: false },
-      { id: 'd', en: "1000 mm; EAE provides a free MCCB inside the RD module", zh: "長度 1000 mm；內附免費斷路器", isCorrect: false }
+      { id: 'a', en: "700 mm; the customer protects the reduced side", zh: "長 700 mm，下游保護由客戶負責", isCorrect: true },
+      { id: 'b', en: "350 mm; the factory already fits the fuses", zh: "長 350 mm，原廠已內置保險絲", isCorrect: false },
+      { id: 'c', en: "1500 mm; the reduced side needs no protection", zh: "長 1500 mm，降容後不用再保護", isCorrect: false },
+      { id: 'd', en: "1000 mm; a breaker is supplied inside", zh: "長 1000 mm，箱內附有斷路器", isCorrect: false }
     ],
     expEn: "The `RD` module is 700 mm long (475 mm + 225 mm) and does not contain a breaker; decisions and selection of protection on the lower side are the customer's responsibility.",
     expZh: "`RD` 變徑模組總長 700 mm，內部不含斷路器，下游側的過載保護設計由客戶負責。",
@@ -457,10 +457,10 @@ const QUESTION_BANK = [
     qEn: "When must a Horizontal Expansion module (`YDT`) be installed, and what are its module length and movement span?",
     qZh: "什麼情況下必須安裝水平伸縮節 (`YDT`)？其組件長度與伸縮行程分別是多少？",
     options: [
-      { id: 'a', en: "Every 40 m on straight runs and at building expansion joints; length 1500 mm, movement span 54 mm", zh: "直線段每 40 米及跨越建築伸縮縫處必裝；長度 1500 mm，伸縮行程 54 mm", isCorrect: true },
-      { id: 'b', en: "Every 10 m; length 350 mm, movement span 10 mm", zh: "每 10 米安裝；長 350 mm，行程 10 mm", isCorrect: false },
-      { id: 'c', en: "Only at outdoor runs over 200 m; length 500 mm", zh: "僅在超過 200 米戶外段安裝；長 500 mm", isCorrect: false },
-      { id: 'd', en: "Only next to transformers; length 700 mm", zh: "僅在變壓器旁安裝；長 700 mm", isCorrect: false }
+      { id: 'a', en: "Every 40 m and at building joints; 1500 mm long, 54 mm travel", zh: "每 40 米及建築伸縮縫要裝；長 1500 mm，行程 54 mm", isCorrect: true },
+      { id: 'b', en: "Every 10 m and at every elbow; 350 mm long, 10 mm travel", zh: "每 10 米及每個彎頭要裝；長 350 mm，行程 10 mm", isCorrect: false },
+      { id: 'c', en: "Only outdoors over 200 m; 500 mm long, 20 mm travel", zh: "只在超過 200 米的戶外段；長 500 mm，行程 20 mm", isCorrect: false },
+      { id: 'd', en: "Only beside the transformer; 700 mm long, 15 mm travel", zh: "只在變壓器旁邊要裝；長 700 mm，行程 15 mm", isCorrect: false }
     ],
     expEn: "`YDT` (1500 mm length, 54 mm movement span) is used every 40 m in long horizontal runs and wherever crossing building structural expansion joints.",
     expZh: "`YDT` 總長 1500 mm，具 54 mm 補償行程，必須每 40 米及在穿越建築結構伸縮縫處安裝。",
@@ -502,10 +502,10 @@ const QUESTION_BANK = [
     qEn: "Why does EAE issue a critical warning against using excessively fluid fire-stopping mortars at wall/slab penetrations?",
     qZh: "為什麼 EAE 手冊特別警告穿牆/穿樓板封堵時「嚴禁使用過稀（流動性過高）的防火泥」？",
     options: [
-      { id: 'a', en: "Fluid mortar can leak into the busbar enclosure, damaging joint interfaces and tap-off contacts and causing short circuits or arcing faults", zh: "過稀防火泥會滲入母線外殼內部，損壞接頭與插接接觸面，引發短路或電弧故障", isCorrect: true },
-      { id: 'b', en: "Fluid mortar takes more than 30 days to dry", zh: "乾燥時間超過 30 天", isCorrect: false },
-      { id: 'c', en: "It discolors the external RAL 7035 paint only", zh: "僅會影響外觀油漆顏色", isCorrect: false },
-      { id: 'd', en: "It reduces the Wi-Fi signal in the electrical shaft", zh: "會阻擋電井內的無線訊號", isCorrect: false }
+      { id: 'a', en: "Runny mortar can leak into the busbar and cause a short circuit", zh: "過稀的防火泥會滲進母線裡面，造成短路", isCorrect: true },
+      { id: 'b', en: "Runny mortar needs more than a month to dry", zh: "過稀的防火泥要一個月以上才會乾透", isCorrect: false },
+      { id: 'c', en: "Runny mortar only stains the housing colour", zh: "過稀的防火泥只會弄花外殼的顏色", isCorrect: false },
+      { id: 'd', en: "Runny mortar blocks the wireless signal in the riser", zh: "過稀的防火泥會擋住電井裡的無線訊號", isCorrect: false }
     ],
     expEn: "Page 40 warns that excessively fluid fire-stopping mortars may leak into the busbar housing and contaminate joints/contacts, causing critical short circuits and arcing faults.",
     expZh: "第 40 頁明確警告：過稀的防火泥可能滲入外殼污染接頭與取電觸點，導致嚴重短路與電弧事故。",
@@ -517,10 +517,10 @@ const QUESTION_BANK = [
     qEn: "In standard horizontal installations (Flatwise or Edgewise), what is the minimum clearance required from a wall and from the ceiling slab?",
     qZh: "在標準水平安裝（平裝 Flatwise 或側裝 Edgewise）中，母線距離牆面與樓板底面的最小淨空要求是多少？",
     options: [
-      { id: 'a', en: "100 mm from wall and 100 mm from slab", zh: "離牆最少 100 mm，離樓板底最少 100 mm", isCorrect: true },
-      { id: 'b', en: "20 mm from wall and 20 mm from slab", zh: "離牆及離樓板皆為 20 mm", isCorrect: false },
-      { id: 'c', en: "300 mm from wall and 300 mm from slab", zh: "離牆及離樓板皆為 300 mm", isCorrect: false },
-      { id: 'd', en: "No clearance needed—can be flush against concrete", zh: "無需預留淨空，可貼牆安裝", isCorrect: false }
+      { id: 'a', en: "At least 100 mm from both the wall and the slab", zh: "離牆和離樓板底都最少 100 mm", isCorrect: true },
+      { id: 'b', en: "At least 20 mm from both the wall and the slab", zh: "離牆和離樓板底都最少 20 mm", isCorrect: false },
+      { id: 'c', en: "At least 300 mm from both the wall and the slab", zh: "離牆和離樓板底都最少 300 mm", isCorrect: false },
+      { id: 'd', en: "It can sit flush against both the wall and the slab", zh: "可以貼住牆身和樓板，不用留空", isCorrect: false }
     ],
     expEn: "Figures 1, 2, and 3 on Page 39 specify 100 mm minimum clearance from walls, 100 mm from slabs, and 100 mm between un-jointed parallel busbar bodies.",
     expZh: "第 39 頁圖 1–3 標明距離牆面、距離樓板底以及一般平行母線本體之間的最小淨距均為 100 mm。",
@@ -547,10 +547,10 @@ const QUESTION_BANK = [
     qEn: "In multi-run parallel horizontal applications where block joints are adjacent, what is the minimum clear distance between busbar runs (given busbar width `A`)?",
     qZh: "在多排並行的水平母線佈局中，為確保接頭組裝與檢修空間，相鄰母線之間的最小間距公式為何（設母線寬度為 `A`）？",
     options: [
-      { id: 'a', en: "min. (A / 2) + 50 mm", zh: "最少 (A / 2) + 50 mm", isCorrect: true },
-      { id: 'b', en: "min. A + 200 mm", zh: "最少 A + 200 mm", isCorrect: false },
-      { id: 'c', en: "min. 50 mm fixed", zh: "固定最少 50 mm", isCorrect: false },
-      { id: 'd', en: "min. 2 × A", zh: "最少 2 × A", isCorrect: false }
+      { id: 'a', en: "At least (A / 2) + 50 mm", zh: "最少 (A / 2) + 50 mm", isCorrect: true },
+      { id: 'b', en: "At least A + 200 mm", zh: "最少 A + 200 mm", isCorrect: false },
+      { id: 'c', en: "A fixed 50 mm, ignoring the width", zh: "固定 50 mm，不用計母線寬度", isCorrect: false },
+      { id: 'd', en: "At least two widths, that is 2 × A", zh: "最少兩個寬度，即 2 × A", isCorrect: false }
     ],
     expEn: "Page 39 specifies `min. (A/2) + 50` mm between parallel horizontal busbars so joint blocks and torque spanners have adequate working clearance.",
     expZh: "第 39 頁右下圖規定平行水平母線間距最少為 `(A/2) + 50 mm`，以容納接頭塊安裝與扭力扳手操作。",
@@ -562,10 +562,10 @@ const QUESTION_BANK = [
     qEn: "In a vertical electrical riser shaft, what is the formula for minimum Shaft Depth, and what are the minimum spacings between two parallel risers?",
     qZh: "垂直電氣井道深度的計算公式為何？若井道內有兩條並列垂直立管，彼此之間及離側牆最少需預留多少距離？",
     options: [
-      { id: 'a', en: "Shaft Depth = MDM + A + C + B + 100 mm; 200 mm between risers and 150 mm from side wall", zh: "井道深度 = MDM + A + C + B + 100 mm；雙立管間距 200 mm、離側牆 150 mm", isCorrect: true },
-      { id: 'b', en: "Shaft Depth = A + C; 50 mm between risers", zh: "井道深度 = A + C；立管間距 50 mm", isCorrect: false },
-      { id: 'c', en: "Shaft Depth = 2 × (A + B); 100 mm between risers", zh: "井道深度 = 2 × (A + B)；立管間距 100 mm", isCorrect: false },
-      { id: 'd', en: "Shaft Depth = A + 500 mm fixed", zh: "固定為 A + 500 mm", isCorrect: false }
+      { id: 'a', en: "Depth = MDM + A + C + B + 100 mm; 200 mm between risers, 150 mm to the side wall", zh: "深度 = MDM + A + C + B + 100 mm；立管距 200 mm，離側牆 150 mm", isCorrect: true },
+      { id: 'b', en: "Depth = A + C + 50 mm; 50 mm between risers, 50 mm to the side wall", zh: "深度 = A + C + 50 mm；立管距 50 mm，離側牆 50 mm", isCorrect: false },
+      { id: 'c', en: "Depth = 2 × (A + B); 100 mm between risers, 100 mm to the side wall", zh: "深度 = 2 × (A + B)；立管距 100 mm，離側牆 100 mm", isCorrect: false },
+      { id: 'd', en: "Depth = A + 500 mm; 300 mm between risers, 300 mm to the side wall", zh: "深度 = A + 500 mm；立管距 300 mm，離側牆 300 mm", isCorrect: false }
     ],
     expEn: "Per Page 40 Figures 8 & 9, shaft depth must include `MDM` (wall distance), `A` (busbar width), `C` (TOB depth), `B` (side-opening TOB lid swing width), plus `100 mm`, with 200 mm between parallel risers and 150 mm to side walls.",
     expZh: "根據第 40 頁圖 8–9，井道深度須計入離後牆距離 MDM、母線寬度 A、分接箱深度 C、側開箱門迴轉寬度 B 及 100 mm 裕度；兩立管間距最少 200 mm，離側牆最少 150 mm。",
@@ -594,10 +594,10 @@ const QUESTION_BANK = [
     qEn: "Which statement accurately describes the safety rules for EAE Tap-Off Boxes (`KXP` / `KXB`)?",
     qZh: "下列哪一項正確描述了 EAE 分接箱 (`KXP` / `KXB`) 的安全連鎖規範？",
     options: [
-      { id: 'a', en: "Boxes cannot be installed/removed in \"ON\" position, empty boxes shall NOT be used on runs, and PE earth contact makes first & breaks last", zh: "嚴禁在 ON 狀態下裝卸、嚴禁將空箱直接掛上母線使用，且接地觸點「先接通、後斷開」", isCorrect: true },
-      { id: 'b', en: "Empty tap-off boxes can be used as junction boxes without switches", zh: "空分接箱可不裝開關直接當作接線箱使用", isCorrect: false },
-      { id: 'c', en: "Box covers can be freely opened while the switch is in the ON position", zh: "開關處於 ON 狀態時可隨意打開箱門", isCorrect: false },
-      { id: 'd', en: "Phase L1 contacts before PE earth when plugging in", zh: "插入時 L1 相會比 PE 接地先接觸", isCorrect: false }
+      { id: 'a', en: "No fitting or opening while on; no empty box; earth makes first and breaks last", zh: "合上時不能裝卸或開蓋；空箱不能掛上；接地先接、後斷", isCorrect: true },
+      { id: 'b', en: "An empty box may be a junction box; the cover may open while on; earth may connect last", zh: "空箱可當接線箱；合上時可以開蓋；接地可以最後才接", isCorrect: false },
+      { id: 'c', en: "The door may open while on; hang the empty box first; a phase contacts before earth", zh: "合上時可以開箱門；空箱先掛再補開關；相線比接地先接觸", isCorrect: false },
+      { id: 'd', en: "Fit it only while switched on; an empty box may stay on; earth and phase meet together", zh: "只可在合上時裝卸；空箱可以留在母線上；接地與相線同時接觸", isCorrect: false }
     ],
     expEn: "Tap-off boxes have mechanical interlocks preventing attachment/removal or cover opening while ON; empty boxes (`-B`) must have fused switches or MCCBs installed before mounting; earth contact makes first and breaks last.",
     expZh: "分接箱具備機械連鎖防止帶載拔插或開蓋；空箱必須先裝妥熔斷器開關或 MCCB 方可安裝至母線上；接地觸點確保最先接通、最後斷開。",
@@ -609,10 +609,10 @@ const QUESTION_BANK = [
     qEn: "When a busbar line is fed via power cables instead of direct panel/transformer busbar connections, which components are used?",
     qZh: "當母線系統採用電力電纜進線（而非直接連接盤櫃或變壓器銅排）時，應選用哪些組件？",
     options: [
-      { id: 'a', en: "End Feeder Boxes B10 / B11 or Central Feeder Box BO", zh: "末端電纜進線箱 B10 / B11 或中央電纜進線箱 BO", isCorrect: true },
-      { id: 'b', en: "End Closers S10 / S11", zh: "封端蓋 S10 / S11", isCorrect: false },
-      { id: 'c', en: "Phase Transposition Module FDM", zh: "相序轉換組件 FDM", isCorrect: false },
-      { id: 'd', en: "Vertical Expansion DDT", zh: "垂直伸縮節 DDT", isCorrect: false }
+      { id: 'a', en: "End feeder box B10 or B11, or central feeder box BO", zh: "末端進線箱 B10、B11，或中央進線箱 BO", isCorrect: true },
+      { id: 'b', en: "End closer S, S10, or S11 to terminate the cables", zh: "用封端蓋 S、S10 或 S11 直接收電纜", isCorrect: false },
+      { id: 'c', en: "Phase transposition module FDM used as the cable inlet", zh: "用相序轉換組件 FDM 兼作電纜進線", isCorrect: false },
+      { id: 'd', en: "Vertical expansion DDT used as the cable inlet", zh: "用垂直伸縮節 DDT 兼作電纜進線", isCorrect: false }
     ],
     expEn: "Feeder Boxes `B10`, `B11` (end cable feeder) and `BO` (central cable feeder) are equipped with cable gland plates to terminate incoming feeder cables.",
     expZh: "電纜進線需選用配備格蘭頭底板的末端進線箱 `B10`、`B11` 或中央進線箱 `BO`。",
@@ -639,10 +639,10 @@ const QUESTION_BANK = [
     qEn: "How must the KX Vertical Shaft Suspension Kit (Vertical Riser Fixing Unit) be mounted at each floor?",
     qZh: "垂直井道立管固定支架（KX Vertical Riser Fixing Unit）在每層樓應如何安裝？",
     options: [
-      { id: 'a', en: "Mounted individually on BOTH the Front and Rear sides of each floor for the busbar", zh: "必須在每層樓母線的「正面與背面 (Front and Rear sides)」成對獨立安裝", isCorrect: true },
-      { id: 'b', en: "Mounted on one side only on alternating floors", zh: "隔層單側交替安裝即可", isCorrect: false },
-      { id: 'c', en: "Welded directly to the copper conductors", zh: "直接焊接在內部導體上", isCorrect: false },
-      { id: 'd', en: "Hung from the top end closer S", zh: "由頂部封端蓋單點懸吊", isCorrect: false }
+      { id: 'a', en: "One fixing on the front and one on the rear at every floor", zh: "每層都要在正面和背面各裝一組", isCorrect: true },
+      { id: 'b', en: "One fixing on one side only, and only on alternate floors", zh: "每隔一層只在單側裝一組就可以", isCorrect: false },
+      { id: 'c', en: "Weld the fixing directly to the conductors inside", zh: "把支架直接焊在內部導體上", isCorrect: false },
+      { id: 'd', en: "Hang the whole riser from the top end closer", zh: "整條立管只靠頂部封端蓋吊住", isCorrect: false }
     ],
     expEn: "Page 43 Installation Illustration specifies that the KX Vertical Shaft Suspension Kit should be mounted individually on the Front and Rear sides of each floor for the busbar.",
     expZh: "第 43 頁安裝圖示規定，垂直立管支架組必須在每層樓母線的前後兩側（Front & Rear）分別安裝。",
@@ -654,10 +654,10 @@ const QUESTION_BANK = [
     qEn: "During site installation and commissioning, what is the required tightening torque for the one-bolt Block Joint, and what is the minimum acceptable insulation resistance?",
     qZh: "在現場安裝與調試階段，單螺栓接頭 (Block Joint) 的規定鎖緊扭力是多少？完工絕緣測試的最低合格電阻值為多少？",
     options: [
-      { id: 'a', en: "Torque: 83 Nm (60 lbft); Insulation resistance: > 1 Megaohm (1 MΩ)", zh: "鎖緊扭力 83 Nm (60 lbft)；絕緣電阻大於 1 MΩ", isCorrect: true },
-      { id: 'b', en: "Torque: 25 Nm; Insulation resistance: > 100 Ohm", zh: "扭力 25 Nm；絕緣電阻大於 100 Ω", isCorrect: false },
-      { id: 'c', en: "Torque: 150 Nm; Insulation resistance: > 0.1 MΩ", zh: "扭力 150 Nm；絕緣電阻大於 0.1 MΩ", isCorrect: false },
-      { id: 'd', en: "Hand-tighten only; no insulation test required", zh: "徒手擰緊即可，無需絕緣測試", isCorrect: false }
+      { id: 'a', en: "Torque 83 Nm, insulation above 1 MΩ", zh: "扭力 83 Nm，絕緣要大於 1 MΩ", isCorrect: true },
+      { id: 'b', en: "Torque 25 Nm, insulation above 100 Ω", zh: "扭力 25 Nm，絕緣要大於 100 Ω", isCorrect: false },
+      { id: 'c', en: "Torque 150 Nm, insulation above 0.1 MΩ", zh: "扭力 150 Nm，絕緣要大於 0.1 MΩ", isCorrect: false },
+      { id: 'd', en: "Tighten by hand; no insulation test", zh: "用手擰緊即可，不用做絕緣測試", isCorrect: false }
     ],
     expEn: "Per Pages 3, 52, and 56, the central joint bolt with Belleville washers must be tightened to 83 Nm (60 lbft) with a torque wrench, and insulation values between all conductors and housing must exceed 1 megaohm (> 1 MΩ).",
     expZh: "根據第 3、52 及 56 頁，接頭中心螺栓須以扭力扳手鎖緊至 83 Nm (60 lbft)，且所有導體之間及對外殼的絕緣電阻值必須大於 1 MΩ。",
