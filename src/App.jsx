@@ -33,7 +33,7 @@ import crowleySignUrl from './assets/crowley-yiu.png';
 import christopherSignUrl from './assets/christopher-wong.png';
 import companyLogoUrl from './assets/manly-tech-logo.png';
 
-// Each attempt draws 20 questions from the 40-question bank. 18 correct is a pass.
+// Each attempt draws 20 questions from the question bank. 18 correct is a pass.
 const EXAM_DRAW_COUNT = 20;
 const PASS_CORRECT_COUNT = 18;
 
@@ -210,46 +210,31 @@ const QUESTION_BANK = [
   {
     id: 10,
     moduleId: 2,
-    qEn: "To maintain consistent phase sequence in E-Line KX runs, where must the Neutral (`N`) bar be positioned in horizontal and vertical runs?",
-    qZh: "為確保相序一致，E-Line KX 在水平走向與垂直井道走向中，中性線 (`N`) 必須分別位於哪一側？",
+    qEn: "As common practice for a consistent phase sequence, where is the Neutral (`N`) bar usually placed on horizontal and vertical E-Line KX runs?",
+    qZh: "為保持相序一致，E-Line KX 的常見做法是把中性線 (`N`) 放在水平走向與垂直走向的哪一側？",
     options: [
-      { id: 'a', en: "Bottom for horizontal lines; Left for vertical lines", zh: "水平走向位於最下方 (Bottom)；垂直走向位於最左側 (Left)", isCorrect: true },
+      { id: 'a', en: "Bottom on horizontal runs; on vertical runs, the left side when facing the front of the panel", zh: "水平走向在下方 (Bottom)；垂直走向在左側 (Left)，即面向盤櫃正面時的左側", isCorrect: true },
       { id: 'b', en: "Top for horizontal lines; Right for vertical lines", zh: "水平位於最上方；垂直位於最右側", isCorrect: false },
       { id: 'c', en: "Left for horizontal lines; Bottom for vertical lines", zh: "水平位於左側；垂直位於下方", isCorrect: false },
       { id: 'd', en: "Center of the housing in all orientations", zh: "任何方向皆位於正中央", isCorrect: false }
     ],
-    expEn: "Per Page 19 Vertical Shaft Application rules, the neutral bar of KX busbar shall be at the bottom for horizontal lines and on the left for vertical lines.",
-    expZh: "根據手冊第 19 頁規範，KX 母線的中性排在水平母線中應位於底部，在垂直母線中應位於左側。",
+    expEn: "Bottom on horizontal runs and left on vertical runs is common practice, not a mandatory rule. Left means the left side when you are facing the front side of the panel.",
+    expZh: "水平在下、垂直在左是常見做法，並非硬性規定。Left 是指面向盤櫃正面 (Front Side of Panel) 時的左側。",
     ref: "Page 19"
   },
   {
     id: 11,
     moduleId: 2,
-    qEn: "Which module must be inserted when transitioning runs if the Neutral (`N`) bar cannot naturally remain at the bottom (horizontal) or left (vertical), and what is its length?",
-    qZh: "當母線轉向導致中性線 (`N`) 無法維持「水平在下、垂直在左」的標準相序時，必須插入哪個組件？其標準長度是多少？",
+    qEn: "Which module is used when the Neutral (`N`) needs to be changed to the opposite side, and what is its length?",
+    qZh: "當需要把中性線 (`N`) 換到相反一側時，應使用哪個組件？標準長度是多少？",
     options: [
       { id: 'a', en: "FDM (Phase Transposition Module), length 1500 mm", zh: "FDM 相序轉換組件，長度 1500 mm", isCorrect: true },
       { id: 'b', en: "RD (Reduction Module), length 700 mm", zh: "RD 變徑組件，長度 700 mm", isCorrect: false },
       { id: 'c', en: "YDT (Horizontal Expansion), length 1500 mm", zh: "YDT 水平伸縮節，長度 1500 mm", isCorrect: false },
       { id: 'd', en: "BO (Central Feeder Box), length 500 mm", zh: "BO 中央進線箱，長度 500 mm", isCorrect: false }
     ],
-    expEn: "The `FDM` Phase Transposition Module (1500 mm) transposes conductor positions to maintain standard phase orientation.",
-    expZh: "必須加裝長度為 1500 mm 的 `FDM` 相序轉換組件來修正導體相序。",
-    ref: "Page 19"
-  },
-  {
-    id: 12,
-    moduleId: 2,
-    qEn: "What special precaution applies if Tap-Off Boxes need to be installed downstream after a Phase Transposition Module (`FDM`)?",
-    qZh: "若需要在相序轉換組件 (`FDM`) 之後安裝分接箱 (Tap-Off Boxes)，必須遵守什麼規定？",
-    options: [
-      { id: 'a', en: "Advance approval must be obtained from the EAE customer representative", zh: "必須事先向原廠客戶代表取得批准", isCorrect: true },
-      { id: 'b', en: "Only Bolt-on boxes rated 1000A are allowed", zh: "僅允許安裝 1000A Bolt-on 分接箱", isCorrect: false },
-      { id: 'c', en: "A second FDM must be installed every 3 meters", zh: "每 3 米必須再裝一個 FDM", isCorrect: false },
-      { id: 'd', en: "No precaution is needed", zh: "無任何特別限制", isCorrect: false }
-    ],
-    expEn: "Page 19 carries a warning triangle stating that when installation of Tap-Off Boxes is needed after the phase changer box, approval must be taken from the customer representative in advance.",
-    expZh: "手冊第 19 頁特別警示：若需在相序轉換箱後方安裝分接箱，必須事先取得客戶代表批准。",
+    expEn: "Use the 1500 mm `FDM` Phase Transposition Module when the neutral has to be moved to the opposite side.",
+    expZh: "需要把中性線換到相反一側時，使用長度 1500 mm 的 `FDM` 相序轉換組件。",
     ref: "Page 19"
   },
   {
@@ -276,7 +261,7 @@ const QUESTION_BANK = [
       { id: 'a', en: "Ending in 0 = Panel Feeder; Ending in 1 = Busbar Feeder", zh: "尾數 0 代表供電給盤櫃 (Panel Feeder)；尾數 1 代表供電給母線 (Busbar Feeder)", isCorrect: true },
       { id: 'b', en: "Ending in 0 = Indoor; Ending in 1 = Outdoor", zh: "尾數 0 為戶內；尾數 1 為戶外", isCorrect: false },
       { id: 'c', en: "Ending in 0 = 4 Conductors; Ending in 1 = 5 Conductors", zh: "尾數 0 為四線；尾數 1 為五線", isCorrect: false },
-      { id: 'd', en: "Ending in 0 = Top entry; Ending in 1 = Bottom entry", zh: "尾數 0 為頂進線；尾數 1 為底進線", isCorrect: false }
+      { id: 'd', en: "Ending in 0 = Aluminium conductor; Ending in 1 = Copper conductor", zh: "尾數 0 為鋁導體；尾數 1 為銅導體", isCorrect: false }
     ],
     expEn: "Across pages 21–23, all panel connection codes ending in `0` are Panel Feeders (`C` end) and all codes ending in `1` are Busbar Feeders (`O` block joint end).",
     expZh: "縱觀手冊第 21–23 頁，尾數 `0` 均為 Panel Feeder（帶 C 端），尾數 `1` 均為 Busbar Feeder（帶 O 接頭端）。",
@@ -300,17 +285,17 @@ const QUESTION_BANK = [
   {
     id: 16,
     moduleId: 2,
-    qEn: "Regarding mounting flanges, how do Panel Connection units (`P10`–`P41`) differ from Transformer Connection units (`TR11`–`TR71`)?",
-    qZh: "關於安裝法蘭盤 (Flange)，盤櫃連接頭與變壓器連接頭有何重要區別？",
+    qEn: "What is the most important difference between Panel Connection units (`P10`–`P41`) and Transformer Connection units (`TR11`–`TR71`)?",
+    qZh: "盤櫃連接頭 (`P10`–`P41`) 與變壓器連接頭 (`TR11`–`TR71`) 最重要的分別是什麼？",
     options: [
-      { id: 'a', en: "Panel Connections include a suitable flange as standard; Transformer Connections are supplied WITHOUT a flange", zh: "盤櫃連接頭標配附帶法蘭盤；變壓器連接頭不附帶法蘭盤", isCorrect: true },
-      { id: 'b', en: "Both include fire-rated flanges", zh: "兩者均標配防火法蘭", isCorrect: false },
-      { id: 'c', en: "Transformer Connections include a rubber flange while Panel Connections have none", zh: "變壓器連接頭附帶橡膠法蘭而盤櫃沒有", isCorrect: false },
-      { id: 'd', en: "Flanges are used to hang the weight of the busbar run", zh: "法蘭盤專用於承受整條母線的吊掛重量", isCorrect: false }
+      { id: 'a', en: "Conductor spacing is 100 mm on the panel side and 120 mm on the transformer side. The larger spacing leaves more room for the intermediate busbar", zh: "盤櫃側導體間距 100 mm，變壓器側導體間距 120 mm。較大的間距用來給中間母排更多空間", isCorrect: true },
+      { id: 'b', en: "Both sides use the same 100 mm conductor spacing", zh: "兩側導體間距都是 100 mm", isCorrect: false },
+      { id: 'c', en: "Panel-side spacing is 120 mm and transformer-side spacing is 100 mm", zh: "盤櫃側間距 120 mm，變壓器側間距 100 mm", isCorrect: false },
+      { id: 'd', en: "Transformer-side spacing is 200 mm and panel-side spacing is 80 mm", zh: "變壓器側間距 200 mm，盤櫃側間距 80 mm", isCorrect: false }
     ],
-    expEn: "Page 25 states Panel Connection Units are supplied with a suitable flange as standard, whereas Pages 29–30 explicitly note: \"No flange supplied with transformer connection units.\"",
-    expZh: "第 25 頁指明盤櫃連接頭標配法蘭盤，而第 29–30 頁明確標註變壓器連接頭不附帶法蘭盤。",
-    ref: "Page 25, 29, 30"
+    expEn: "The important difference is conductor spacing, not the flange. Transformer connection spacing is 120 mm, which is larger, and panel connection spacing is 100 mm, which is smaller. The larger spacing provides more space for the intermediate busbar.",
+    expZh: "最重要的分別是導體間距，而不是法蘭。變壓器連接側間距為 120 mm（較大），盤櫃連接側間距為 100 mm（較小）。較大的間距是為中間母排提供更多空間。",
+    ref: "Page 21–30"
   },
 
   // Module 3 (Q17 - Q26)
@@ -1304,7 +1289,7 @@ export default function App() {
     return `${zh} / ${en}`;
   };
 
-  // Draw 20 questions at random from the 40-question bank, then shuffle each option list.
+  // Draw 20 questions at random from the question bank, then shuffle each option list.
   const startNewExam = () => {
     const shuffledQuestions = shuffleArray(QUESTION_BANK)
       .slice(0, EXAM_DRAW_COUNT)
@@ -1533,19 +1518,20 @@ Manly-Tech Engineering Ltd                        Manly-Tech Engineering Ltd`;
       { code: 'X', en: 'Special Straight Length (X = A - 250 mm; Bolt-on min 35cm, Plug-in min 100cm)', zh: '特殊長度直身母線（X = A - 250 mm；Bolt-on 最短 35cm，Plug-in 最短 100cm）', ref: 'Page 11, 53' },
       { code: 'YDT', en: 'Horizontal Expansion Module (1500 mm, 54 mm span; every 40m & building expansion joints)', zh: '水平伸縮節（長 1500 mm，行程 54 mm；每 40 米及建築伸縮縫必裝）', ref: 'Page 18' },
       { code: 'DDT', en: 'Vertical Expansion Module (700 mm; 1 unit advised per floor in risers)', zh: '垂直伸縮節（長 700 mm；高層垂直電井建議每層樓安裝一個）', ref: 'Page 7, 18' },
-      { code: 'FDM', en: 'Phase Transposition Module (1500 mm; corrects phase/neutral sequence)', zh: '相序轉換組件（長 1500 mm；用於轉向時維持水平 N 在下、垂直 N 在左）', ref: 'Page 19' },
+      { code: 'FDM', en: 'Phase Transposition Module (1500 mm; moves the neutral to the opposite side)', zh: '相序轉換組件（長 1500 mm；用於把中性線換到相反一側）', ref: 'Page 19' },
       { code: 'Bolt-On (B)', en: 'Energy supplied from Block Joints up to 1000A (de-energize before installing TOB)', zh: '接頭螺栓式取電（最高 1000A，安裝分接箱前必須斷電）', ref: 'Page 10, 11' },
       { code: 'Plug-In (P)', en: 'Energy supplied live up to 630A at plug-in windows & up to 1000A at joints', zh: '插接式母線（插接窗可帶電熱插拔最高 630A，接頭處亦可取電最高 1000A）', ref: 'Page 10, 11, 56' },
       { code: 'P10 / P11', en: 'P10 = Panel Feeder (busbar feeds panel); P11 = Busbar Feeder (panel feeds busbar)', zh: 'P10 = 供電給盤櫃；P11 = 由盤櫃供電給母線（尾數 0 與 1 方向及相序相反）', ref: 'Page 21–23' },
       { code: 'Phase Sequence', en: 'Strict conductor order (PE, L3, L2, L1, N); NEVER use Mirror in BIM!', zh: '相序排列（嚴禁對 Busbar Family 使用 Mirror 鏡像指令，否則相序顛倒無法安裝）', ref: 'Page 5, 19' },
-      { code: 'Neutral Side', en: 'Bottom for Horizontal runs; Left for Vertical riser runs', zh: '中性線位置鐵律：水平走向位於最下方 (Bottom)，垂直走向位於最左側 (Left)', ref: 'Page 19' },
+      { code: 'Neutral Side', en: 'Common practice, not a mandatory rule: bottom on horizontal runs; on vertical runs, the left side when facing the front of the panel', zh: '常見做法（非硬性規定）：水平走向在下方；垂直走向的 Left 是面向盤櫃正面時的左側', ref: 'Page 19' },
       { code: 'Current Direction', en: 'Red arrow direction from supply (O) to load (C); keep consistent along entire run', zh: '電流方向（組件紅色箭頭方向，全線建模須與單線圖供電方向完全一致）', ref: 'Page 12–25' },
       { code: 'Block Joint', en: 'One-bolt modular joint with Belleville washers & alignment pin (Torque: 83 Nm)', zh: '單螺栓模組化接頭塊（含碟形彈簧墊圈與防呆銷，鎖緊扭力 83 Nm / 60 lbft）', ref: 'Page 3, 52' },
       { code: 'UV / DV & LH / RH', en: 'Vertical Offset (H: 25–49 cm) & Horizontal Offset (H: min 28 cm)', zh: '垂直偏移彎頭（H: 250–490 mm）與水平偏移彎頭（H: 最少 280 mm）', ref: 'Page 13' },
       { code: 'Combined Offset', en: '3D Offsets (KUL, KUR, KDL, KDR, KLU, KRU, KLD, KRD) — H min 30 cm', zh: '三維空間組合偏移彎頭（共 8 種方向組合，最小尺寸 H = 300 mm）', ref: 'Page 14–15' },
       { code: 'Front Side of Panel', en: 'Reference orientation of switchgear to verify N–L1–L2–L3 bar alignment', zh: '配電盤櫃正面方向（選用 P10/P11/PU/PD/PR/PL 前必須核對盤櫃正面與銅排順序）', ref: 'Page 21–25' },
       { code: 'TOB / TOU', en: 'Tap-Off Box / Tap-Off Unit (KXP Plug-in / KXB Bolt-on; never mount empty)', zh: '分接箱 / 插接開關箱（嚴禁空箱直接掛上母線，開關 ON 時機械鎖死防誤拔）', ref: 'Page 32–38' },
-      { code: 'AC / AO', en: 'Aluminium/Copper & Alignment Check / Access Opening clearance for TOB lids', zh: '導體材質 / 軸線相位核對 (Alignment Check) 及分接箱側開門檢修空間 (Access Opening)', ref: 'Page 10, 34, 40' }
+      { code: 'C / O', en: 'C and O are the male and female connection ends of that busduct', zh: 'C 與 O 分別是該段母線的公端 (male) 與母端 (female)', ref: 'Connection ends' },
+      { code: 'AC / AO', en: 'AC is the length of the C (male) side; AO is the length of the O (female) side. On one piece, such as an elbow, the two ends can have different lengths', zh: 'AC 是 C 側（公端）的長度，AO 是 O 側（母端）的長度。同一段組件（例如彎頭）兩端長度可以不同', ref: 'Connection ends' }
     ],
     []
   );
@@ -1720,8 +1706,8 @@ Manly-Tech Engineering Ltd                        Manly-Tech Engineering Ltd`;
                 </h2>
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                   {t(
-                    '所有規範與數據均嚴格引自原廠《EAE E-Line KX Catalog 12 - EN / Rev 35》（重點頁碼：Page 10, 11, 12–25, 35, 39, 40, 52, 53, 56）。請仔細研讀以下五大模組，完成後從 40 題題庫抽 20 題作答，答對 18 題即可領取證書。',
-                    'All design rules, minimum dimensions, and site tolerances are strictly sourced from EAE E-Line KX Catalog 12 (Rev 35). Master all 5 modules below. Each exam draws 20 of 40 questions; 18 correct answers are required to pass.'
+                    `所有規範與數據均嚴格引自原廠《EAE E-Line KX Catalog 12 - EN / Rev 35》（重點頁碼：Page 10, 11, 12–25, 35, 39, 40, 52, 53, 56）。請仔細研讀以下五大模組，完成後從 ${QUESTION_BANK.length} 題題庫抽 20 題作答，答對 18 題即可領取證書。`,
+                    `All design rules, minimum dimensions, and site tolerances are strictly sourced from EAE E-Line KX Catalog 12 (Rev 35). Master all 5 modules below. Each exam draws 20 of ${QUESTION_BANK.length} questions; 18 correct answers are required to pass.`
                   )}
                 </p>
               </div>
@@ -1969,20 +1955,16 @@ Manly-Tech Engineering Ltd                        Manly-Tech Engineering Ltd`;
                     <span className="text-xs font-bold text-slate-500">Ref: Page 19</span>
                   </div>
                   <h3 className="text-lg font-bold text-slate-900">
-                    {t('中性線位置鐵律與 FDM 相序轉換', 'Neutral Bar Orientation & FDM Module')}
+                    {t('中性線位置的常見做法與 FDM', 'Neutral Position (Common Practice) & FDM')}
                   </h3>
                   <ul className="text-sm text-slate-700 space-y-2 list-disc pl-5">
                     <li>
-                      <strong>{t('水平母線 (Horizontal Lines)：', 'Horizontal Runs: ')}</strong>
-                      {t('中性線 N 必須位於最下方 (Bottom)。', 'Neutral bar (N) SHALL be at the BOTTOM.')}
-                    </li>
-                    <li>
-                      <strong>{t('垂直母線 (Vertical Risers)：', 'Vertical Runs: ')}</strong>
-                      {t('中性線 N 必須位於最左側 (Left)。', 'Neutral bar (N) SHALL be on the LEFT.')}
+                      <strong>{t('常見做法，並非硬性規定：', 'Common practice, not a mandatory rule: ')}</strong>
+                      {t('水平走向的中性線通常在下方 (Bottom)。垂直走向的 Left，是面向盤櫃正面時的左側。', 'On horizontal runs the neutral is usually at the bottom. On vertical runs, Left means the left side when you are facing the front of the panel.')}
                     </li>
                     <li>
                       <strong>{t('FDM 相序轉換組件 (1500 mm)：', 'FDM Transposition (1500 mm): ')}</strong>
-                      {t('轉向無法維持上述 N 側時必須加裝 FDM；若 FDM 後方需裝分接箱，須事先獲原廠代表批准。', 'Required to maintain N orientation; installing TOBs after FDM requires advance EAE approval.')}
+                      {t('需要把中性線換到相反一側時使用。', 'Used when the neutral needs to be changed to the opposite side.')}
                     </li>
                   </ul>
                 </div>
@@ -2008,8 +1990,31 @@ Manly-Tech Engineering Ltd                        Manly-Tech Engineering Ltd`;
                       {t('Busbar Feeder（由盤櫃供電給母線，帶 O 接頭端）。', 'Busbar Feeder — panel supplies energy to busbar.')}
                     </li>
                     <li>
-                      <strong>{t('法蘭盤差異：', 'Flange Supply: ')}</strong>
-                      {t('盤櫃連接頭標配附帶法蘭盤 (P.25)；變壓器連接頭 (TR11–TR71) 不附帶法蘭盤 (P.29–30)，且嚴禁以法蘭盤作吊點！', 'Panel units include a flange; Transformer units have NO flange. NEVER hang busbars from flanges!')}
+                      <strong>{t('導體間距：', 'Conductor spacing: ')}</strong>
+                      {t('盤櫃側為 100 mm（較小），變壓器側為 120 mm（較大）。較大的間距用來給中間母排更多空間。法蘭不是這兩者的主要分別。', '100 mm on the panel side (smaller) and 120 mm on the transformer side (larger). The larger spacing leaves more room for the intermediate busbar. The flange is not the important difference.')}
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-3 shadow-sm">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-slate-900 text-white">
+                      C / O CONNECTION ENDS
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-bold text-slate-900">
+                    {t('C / O 接頭與 AC / AO 長度', 'C / O Ends and AC / AO Lengths')}
+                  </h3>
+                  <ul className="text-sm text-slate-700 space-y-2 list-disc pl-5">
+                    <li>
+                      {t('C 與 O 分別是該段母線的公端 (male) 與母端 (female)。', 'C and O are the male and female connection ends of that busduct.')}
+                    </li>
+                    <li>
+                      {t('同一段母線的 C 側與 O 側長度可以不同，例如彎頭的一端可以比另一端長。', 'On some pieces, such as an elbow, the C-side length and the O-side length can be different.')}
+                    </li>
+                    <li>
+                      <strong>AC / AO：</strong>
+                      {t('AC 表示這段母線 C 側的長度，AO 表示 O 側的長度。', 'AC is the length of the C side, and AO is the length of the O side.')}
                     </li>
                   </ul>
                 </div>
@@ -2136,7 +2141,7 @@ Manly-Tech Engineering Ltd                        Manly-Tech Engineering Ltd`;
                           ['RD', t('變徑降容組件', 'Reduction Module'), '700 mm (Lower side protection by customer)', 'Page 17'],
                           ['DDT', t('垂直伸縮節', 'Vertical Expansion Module'), '700 mm (1 unit per floor between fixed supports)', 'Page 18, 40'],
                           ['YDT', t('水平伸縮節', 'Horizontal Expansion Module'), '1500 mm (54 mm span; every 40 m & building joints)', 'Page 18, 56'],
-                          ['FDM', t('相序轉換組件', 'Phase Transposition Module'), '1500 mm (Advance approval if TOB installed after)', 'Page 19'],
+                          ['FDM', t('相序轉換組件', 'Phase Transposition Module'), '1500 mm (moves the neutral to the opposite side)', 'Page 19'],
                           ['S / S10,S11', t('末端封端蓋', 'End Closers'), 'S = 157 mm | S10 / S11 = 225 mm', 'Page 20']
                         ].map(([code, name, dim, ref], i) => (
                           <tr key={i} className="hover:bg-slate-50">
@@ -2305,7 +2310,7 @@ Manly-Tech Engineering Ltd                        Manly-Tech Engineering Ltd`;
         )}
 
         {/* ===================================================================
-            TAB 2: CERTIFICATION EXAM (正式認證考試 - 40 題)
+            TAB 2: CERTIFICATION EXAM
         =================================================================== */}
         {activeTab === 'exam' && (
           <div className="no-print">
@@ -2322,8 +2327,8 @@ Manly-Tech Engineering Ltd                        Manly-Tech Engineering Ltd`;
                   </h2>
                   <p className="text-sm text-slate-300 mt-2">
                     {t(
-                      '每次考試從 40 題題庫隨機抽出 20 題，並打亂題目與選項順序。答對 18 題或以上即合格，並解鎖官方 PDF 認證證書。',
-                      'Each attempt draws 20 questions at random from the 40-question bank and shuffles the options. Score 18 or more correct to pass and unlock your official PDF certificate.'
+                      `每次考試從 ${QUESTION_BANK.length} 題題庫隨機抽出 20 題，並打亂題目與選項順序。答對 18 題或以上即合格，並解鎖官方 PDF 認證證書。`,
+                      `Each attempt draws 20 questions at random from the ${QUESTION_BANK.length}-question bank and shuffles the options. Score 18 or more correct to pass and unlock your official PDF certificate.`
                     )}
                   </p>
                 </div>
@@ -2334,7 +2339,7 @@ Manly-Tech Engineering Ltd                        Manly-Tech Engineering Ltd`;
                     <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
                       <div className="text-2xl font-black text-slate-900">20 {t('題', 'Qs')}</div>
                       <div className="text-xs font-semibold text-slate-500 mt-1">
-                        {t('由 40 題題庫隨機抽取（單選題）', 'Drawn from a 40-question bank')}
+                        {t(`由 ${QUESTION_BANK.length} 題題庫隨機抽取（單選題）`, `Drawn from a ${QUESTION_BANK.length}-question bank`)}
                       </div>
                     </div>
                     <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-center">
@@ -3030,8 +3035,8 @@ Manly-Tech Engineering Ltd                        Manly-Tech Engineering Ltd`;
                   </h2>
                   <p className="text-sm text-slate-600 max-w-lg mx-auto leading-relaxed">
                     {t(
-                      '您必須先完成「EAE E-Line KX 匯流排 BIM 建模師認證考試」（由 40 題題庫抽取 20 題），並至少答對 18 題，系統方會解鎖並簽發 Manly-Tech Engineering Ltd 官方純英文 A4 PDF 認證證書。',
-                      'Complete the EAE E-Line KX Busbar BIM Certification Exam — 20 questions drawn from the 40-question bank — with at least 18 correct to unlock your official Manly-Tech Engineering Ltd A4 Landscape PDF certificate.'
+                      `您必須先完成「EAE E-Line KX 匯流排 BIM 建模師認證考試」（由 ${QUESTION_BANK.length} 題題庫抽取 20 題），並至少答對 18 題，系統方會解鎖並簽發 Manly-Tech Engineering Ltd 官方純英文 A4 PDF 認證證書。`,
+                      `Complete the EAE E-Line KX Busbar BIM Certification Exam — 20 questions drawn from the ${QUESTION_BANK.length}-question bank — with at least 18 correct to unlock your official Manly-Tech Engineering Ltd A4 Landscape PDF certificate.`
                     )}
                   </p>
                 </div>
